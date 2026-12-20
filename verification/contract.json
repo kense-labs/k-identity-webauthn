@@ -1,0 +1,8 @@
+{
+  "scope": "WebAuthn/FIDO2 通行密钥认证校验：验证挑战码、RP ID、UP/UV 标志位及严格递增 signCount 克隆检测。",
+  "domain": "挑战匹配、RP ID 匹配、UP/UV 要求与 signCount 单调递增/克隆回退组合。",
+  "mutant": [
+    "new_sign_count <= cred.sign_count",
+    "new_sign_count < cred.sign_count"
+  ]
+}
