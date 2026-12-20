@@ -1,6 +1,6 @@
 # k-identity-webauthn
 
-K0491 · 通行密钥服务 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0491 · 通行密钥服务 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WebAuthn/FIDO2 通行密钥认证校验：验证挑战码、RP ID、UP/UV 标志位及严格递增 signCount 克隆检测。
 
@@ -11,7 +11,7 @@ WebAuthn/FIDO2 通行密钥认证校验：验证挑战码、RP ID、UP/UV 标志
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_webauthn;`：
 
 ```sh
-k add kense-labs/k-identity-webauthn --version "^0.1.0"
+k add kense-labs/k-identity-webauthn --version "^0.1.1"
 k lock
 k audit
 ```

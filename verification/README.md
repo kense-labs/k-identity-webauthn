@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `e76b7178fcf02458164f0c348ea13c422ae8c902`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6dc83d931c5b50afeb8adecc84a48814e6cd3723`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为WebAuthn/FIDO2 通行密钥认证校验：验证挑战码、RP ID、UP/UV 标志位及严格递增 signCount 克隆检测。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 3 个，为假的有 33 个。
 - 输入边界为挑战匹配、RP ID 匹配、UP/UV 要求与 signCount 单调递增/克隆回退组合。
