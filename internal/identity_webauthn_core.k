@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_webauthn_core;
 import std;
 
 // Authenticator data flags: bit0=UP (0x01), bit2=UV (0x04)

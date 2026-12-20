@@ -1,6 +1,6 @@
 namespace identity_webauthn;
 import std;
-import .internal.core;
+import .internal.identity_webauthn_core;
 
 struct PasskeyCred {
     sign_count: i64  = 0,
@@ -42,10 +42,10 @@ fn finish_auth(
     if cred.revoked {
         return AuthResult { ok: false, rc: 1, sign_count: cred.sign_count, .. };
     }
-    if !core::ct_eq(expected_challenge, got_challenge) || expected_rp.len == 0 || expected_rp != got_rp {
+    if !identity_webauthn_core::ct_eq(expected_challenge, got_challenge) || expected_rp.len == 0 || expected_rp != got_rp {
         return AuthResult { ok: false, rc: 2, sign_count: cred.sign_count, .. };
     }
-    if !core::has_up(flags) || (cred.require_uv && !core::has_uv(flags)) {
+    if !identity_webauthn_core::has_up(flags) || (cred.require_uv && !identity_webauthn_core::has_uv(flags)) {
         return AuthResult { ok: false, rc: 3, sign_count: cred.sign_count, .. };
     }
     if !sig_valid {
