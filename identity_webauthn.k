@@ -15,11 +15,11 @@ struct AuthResult {
     cloned_suspect: bool = false,
 }
 
-fn new_cred(sign_count: i64, require_uv: bool) -> PasskeyCred {
+inline fn new_cred(sign_count: i64, require_uv: bool) -> PasskeyCred {
     return PasskeyCred { sign_count: sign_count, require_uv: require_uv, revoked: false };
 }
 
-fn webauthn_diagnostic(rc: i64) -> const u8[:] {
+inline fn webauthn_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "credential_revoked"; }
     if rc == 2 { return "challenge_or_rp_id_mismatch"; }
@@ -29,7 +29,7 @@ fn webauthn_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_webauthn_error";
 }
 
-fn finish_auth(
+inline fn finish_auth(
     cred:               PasskeyCred&,
     expected_challenge: const u8[:],
     got_challenge:      const u8[:],
